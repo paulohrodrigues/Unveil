@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unveil"
+  short_description: "Crie vídeos de apresentação de repositórios"
+  default_prompt: "Use $unveil para criar um vídeo de apresentação deste projeto."
