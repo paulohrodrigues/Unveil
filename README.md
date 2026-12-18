@@ -1,31 +1,33 @@
 # Unveil
 
-Crie vídeos narrados de projetos de software no Codex ou Claude Code. Abra o projeto e peça, por exemplo,
+**English** · [Português (Brasil)](README.pt-BR.md)
 
-> Faça um vídeo de apresentação deste repositório em português, com cerca de 30 segundos. Mostre o problema que ele resolve e um exemplo do README.
+Create narrated videos about software projects with Codex or Claude Code. Open your project and try this prompt.
 
-O agente escreve o roteiro. O Unveil gera a narração em português brasileiro, anima as cenas e entrega um MP4 em Full HD com legendas SRT. Para repositórios públicos, a última cena inclui um QR code para o GitHub.
+> Make a 30-second introduction to this repository in Brazilian Portuguese. Show the problem it solves and walk through one example from the README.
 
-## Instalação
+The agent writes the script. Unveil narrates it in **Brazilian Portuguese**, animates the scenes, and saves a Full HD MP4 with a separate SRT subtitle file. When you supply a public GitHub URL, the closing scene includes a QR code linking to the repository.
 
-Linux x86-64 com Git, curl, tar, sha256sum, Cairo e fontes de sistema. No Ubuntu, use os pacotes `libcairo2`, `fonts-lato` e `fonts-dejavu-core`. Execute como usuário comum.
+## Installation
+
+Unveil requires Linux x86-64, Git, curl, tar, sha256sum, Cairo, and system fonts. On Ubuntu, install the `libcairo2`, `fonts-lato`, and `fonts-dejavu-core` packages. Run the installer as a regular user.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/paulohrodrigues/Unveil/main/install.sh | sh
 ```
 
-O instalador usa uv para preparar Python 3.12 e um ambiente isolado, baixa a voz Faber e registra a skill nos agentes detectados. Para escolher um agente, use `sh -s -- codex` ou `sh -s -- claude` no lugar de `sh` no final do comando. Para instalar a partir de uma cópia local, execute `sh install.sh both` na raiz do projeto.
+The installer uses uv to set up an isolated Python 3.12 environment, downloads the Faber voice, and registers the skill with the agents it detects. To select one agent, replace the final `sh` with `sh -s -- codex` or `sh -s -- claude`. To install both integrations from a local checkout, run `sh install.sh both` from the repository root.
 
-Abra uma nova sessão. Você pode pedir o vídeo em linguagem natural ou chamar a skill diretamente.
+Start a new session. Ask for a video in your own words or invoke the skill directly.
 
-| Agente | Exemplo |
+| Agent | Example |
 | --- | --- |
-| Codex | `$unveil Faça um vídeo de apresentação deste projeto.` |
-| Claude Code | `/unveil Apresente https://github.com/pallets/click para desenvolvedores Python.` |
+| Codex | `$unveil Make an introductory video for this project.` |
+| Claude Code | `/unveil Introduce https://github.com/pallets/click to Python developers.` |
 
-Se o comando não estiver no PATH, inclua `~/.local/bin` ou use `~/.local/bin/unveil`.
+If your shell cannot find `unveil`, add `~/.local/bin` to your PATH or run `~/.local/bin/unveil`.
 
-## Terminal
+## Command line
 
 ```sh
 unveil doctor
@@ -34,13 +36,17 @@ unveil create .
 unveil inspect .
 ```
 
-Sem o agente, o comando `create` monta um rascunho por regras com a descrição e o README. Nesse modo o modelo de tradução inglês → português é baixado no primeiro uso. A qualidade varia conforme a documentação. Use uma pasta local para projetos privados. O acesso direto por URL usa a API pública do GitHub e está sujeito aos limites dela.
+Without an agent, `create` uses rules to draft a script from the project description and README. This mode downloads an English-to-Portuguese translation model on first use. The quality of the draft depends on the documentation.
 
-Cada execução cria uma pasta em `~/Videos/Unveil/` com vídeo, legendas, roteiro, áudio e prévias. Para escolher outro diretório use `--output` ou `UNVEIL_OUTPUT`. Para reeditar, modifique as cenas de `story.json` e execute `unveil create . --script /caminho/story.json`. O formato das cenas está no [guia da skill](src/unveil/skills/unveil/SKILL.md). Use `speech` para o texto das legendas e `pronunciation` para ajustar a pronúncia da frase.
+Use a local directory for private projects. GitHub URLs use the public GitHub API and are subject to its rate limits.
 
-O CLI não executa o código do projeto. As cenas de código são ilustrações. O processamento de voz e imagem ocorre na máquina. Ao usar um agente, os trechos lidos ficam sujeitos às configurações de privacidade desse agente. Revise exemplos, informações privadas e direitos de uso antes de publicar. O Unveil não publica o vídeo.
+Each video gets its own folder under `~/Videos/Unveil/` containing the video, subtitles, script, audio, and previews. Set `--output` or `UNVEIL_OUTPUT` to choose another directory.
 
-## Integrações
+To revise a video, edit the scenes in `story.json` and run `unveil create . --script /path/to/story.json` from the project directory. See the [skill guide](src/unveil/skills/unveil/SKILL.md) for the scene format. Use `speech` for the subtitle text and the optional `pronunciation` field to adjust how the voice reads the line.
+
+Unveil renders audio and video locally. Code scenes illustrate examples without running the project's code. When you use an agent, its privacy settings apply to the excerpts it reads. Unveil leaves publication to you. Review examples, sensitive information, and usage rights before sharing your video.
+
+## Integrations
 
 ```sh
 unveil setup codex
@@ -49,9 +55,9 @@ unveil setup both
 unveil remove both
 ```
 
-A instalação usa `~/.agents/skills/unveil` e `~/.claude/skills/unveil` (ou `CLAUDE_CONFIG_DIR`). O comando `remove` retira as skills gerenciadas e preserva o CLI, os modelos e os vídeos. Repita a instalação para atualizar.
+The installer places the skills in `~/.agents/skills/unveil` and `~/.claude/skills/unveil` (or `$CLAUDE_CONFIG_DIR/skills/unveil`). The `remove` command removes managed skills and keeps the CLI, models, and videos. Run the installer again to update.
 
-## Desenvolvimento
+## Development
 
 ```sh
 uv sync --locked
@@ -59,4 +65,4 @@ uv run python -m unittest discover -s tests
 uv run unveil --help
 ```
 
-O código do Unveil segue a [licença MIT](LICENSE). As dependências e os modelos têm termos próprios. Consulte [Piper](https://github.com/OHF-Voice/piper1-gpl), [Faber](https://huggingface.co/rhasspy/piper-voices/tree/main/pt/pt_BR/faber/medium), [Argos Translate](https://github.com/argosopentech/argos-translate) e [imageio-ffmpeg](https://github.com/imageio/imageio-ffmpeg) antes de redistribuir.
+Unveil's source code is available under the [MIT License](LICENSE). Dependencies and models have their own terms. Before redistributing them, review [Piper](https://github.com/OHF-Voice/piper1-gpl), [Faber](https://huggingface.co/rhasspy/piper-voices/tree/main/pt/pt_BR/faber/medium), [Argos Translate](https://github.com/argosopentech/argos-translate), and [imageio-ffmpeg](https://github.com/imageio/imageio-ffmpeg).
